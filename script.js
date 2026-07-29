@@ -35,7 +35,7 @@ function fmt(val) {
 }
 
 function padName4(name) {
-    const chars = Array.from(name).slice(0, 4);
+    const chars = Array.from(name).slice(0, CONFIG.MAX_TEAM_NAME_LEN);
     const justify = chars.length === 1 ? 'center' : 'space-between';
     return '<span class="name-flex" style="justify-content:' + justify + '">' +
         chars.map(function(c) { return '<span>' + c + '</span>'; }).join('') +
@@ -44,7 +44,7 @@ function padName4(name) {
 
 // ===== SIMULATION =====
 function calcProb(diff) {
-    return Math.min((71 - diff) / 100, 0.999);
+    return Math.min((CONFIG.CALC_PROB_BASE - diff) / 100, CONFIG.CALC_PROB_MAX);
 }
 
 function makeRoller(prob0) {
@@ -200,7 +200,7 @@ function confirmTeams() {
 
 // 4文字超のチームがあれば略称画面へ、なければそのままマッチ画面へ
 function applyTeams(teams) {
-    const longTeams = teams.filter(function(t) { return t.name.length > 4; });
+    const longTeams = teams.filter(function(t) { return t.name.length > CONFIG.MAX_TEAM_NAME_LEN; });
     if (longTeams.length > 0) {
         state.pendingTeams = teams;
         showRenameScreen(longTeams);
@@ -217,7 +217,7 @@ function showRenameScreen(longTeams) {
         return '<div class="rename-row">' +
             '<span class="rename-orig">' + t.name + '</span>' +
             '<span class="rename-arrow">→</span>' +
-            '<input type="text" class="rename-input" maxlength="4" placeholder="4文字以内" data-orig="' + t.name + '">' +
+            '<input type="text" class="rename-input" maxlength="' + CONFIG.MAX_TEAM_NAME_LEN + '" placeholder="' + CONFIG.MAX_TEAM_NAME_LEN + '文字以内" data-orig="' + t.name + '">' +
             '</div>';
     }).join('');
     document.getElementById('renameBulkInput').value = '';
@@ -241,7 +241,7 @@ function confirmRenames() {
         const shortName = inputs[i].value.trim();
         const origName = inputs[i].dataset.orig;
         if (!shortName) { alert(origName + ' の略称を入力してください'); return; }
-        if (shortName.length > 4) { alert('"' + shortName + '" は4文字以内にしてください'); return; }
+        if (shortName.length > CONFIG.MAX_TEAM_NAME_LEN) { alert('"' + shortName + '" は' + CONFIG.MAX_TEAM_NAME_LEN + '文字以内にしてください'); return; }
         const team = teams.find(function(t) { return t.name === origName; });
         if (team) { team.fullName = team.name; team.name = shortName; }
     }
@@ -315,7 +315,7 @@ function updateHistory() {
     div.innerHTML = entries.map(function(e) {
         const name = e[0], matches = e[1];
         const displayName = (matches[0] && matches[0].myFullName) || name;
-        const cutoff = Math.max(0, matches.length - 3);
+        const cutoff = Math.max(0, matches.length - CONFIG.HISTORY_INNING_COUNT);
         function scoreLine(m) {
             var wx = '<span class="wx">×</span>';
             var left  = m.own + (m.walkOff && m.iAmKoukou  ? wx : '');
@@ -353,7 +353,7 @@ function startMatch() {
 }
 
 // ===== SCREEN 3: SINGLE MATCH (ANIMATED SCOREBOARD) =====
-var NUM_COLS = 11;
+var NUM_COLS = CONFIG.NUM_COLS;
 var _matchRunning = false;
 
 function scaleBoard() {
@@ -377,9 +377,9 @@ function initBoard(sName, kName) {
     const hdr = document.getElementById('headerRow');
     let hdrHtml = '<th class="name-col"></th>';
     for (let i = 0; i < NUM_COLS; i++) {
-        hdrHtml += '<th id="hdr' + i + '" style="width:88px">' + (i + 1) + '</th>';
+        hdrHtml += '<th id="hdr' + i + '" style="width:' + CONFIG.SB_COL_INNING_W + 'px">' + (i + 1) + '</th>';
     }
-    hdrHtml += '<th class="r-col" style="width:120px">R</th>';
+    hdrHtml += '<th class="r-col" style="width:' + CONFIG.SB_COL_R_W + 'px">R</th>';
     hdr.innerHTML = hdrHtml;
 
     [['rowS', 'S', sName], ['rowK', 'K', kName]].forEach(function(info) {
@@ -421,13 +421,13 @@ async function runSingleMatch(t1, t2) {
             ck.style.color = 'transparent'; ck.textContent = '０';
         }
 
-        if (stepMode) await waitForStep(); else await sleep(400);
+        if (stepMode) await waitForStep(); else await sleep(CONFIG.AUTO_SPEED_MS);
         runS += sS[i];
         var _cs = document.getElementById('cS' + col);
         _cs.style.color = ''; _cs.textContent = fmt(sS[i]);
         document.getElementById('rS').textContent = fmt(runS);
 
-        if (stepMode) await waitForStep(); else await sleep(400);
+        if (stepMode) await waitForStep(); else await sleep(CONFIG.AUTO_SPEED_MS);
         const kv = sK[i];
         if (kv !== null && kv !== undefined) runK += kv;
         var _ck = document.getElementById('cK' + col);

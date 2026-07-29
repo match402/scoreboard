@@ -1,7 +1,7 @@
 /* ===== BASE ===== */
 body {
-  font-family: 'Orbitron', 'Courier New', monospace;
-  background-color: #191818;
+  font-family: var(--font-ui);
+  background-color: var(--color-bg-body);
   color: #fff;
   min-height: 100vh;
   margin: 0;
@@ -24,7 +24,7 @@ body {
 
 /* ===== PANELS (setup / match / results) ===== */
 .panel {
-  background: #161616;
+  background: var(--color-bg-panel);
   padding: 28px 32px;
   border-radius: 10px;
   box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
@@ -148,7 +148,7 @@ textarea#bulkInput {
   color: #ccc;
   padding: 8px 10px;
   font-size: 0.82rem;
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-bulk);
   border-radius: 4px;
   resize: vertical;
   margin-top: 4px;
@@ -219,7 +219,7 @@ textarea#bulkInput {
 
 /* ===== SCOREBOARD ===== */
 .scoreboard {
-  background: #0d0d0d;
+  background: var(--color-bg-scoreboard);
   padding: 28px 20px 24px;
   border-radius: 10px;
   box-shadow: 0 0 28px rgba(255, 255, 255, 0.35);
@@ -275,8 +275,8 @@ th {
 
 /* チーム名セル */
 .team-name {
-  font-family: 'Yuji Mai', sans-serif;
-  font-size: 4.5rem;
+  font-family: var(--font-team-name);
+  font-size: var(--font-size-team);
   text-align: left;
   padding: 4px 15px;
   white-space: nowrap;
@@ -284,8 +284,8 @@ th {
 
 /* 得点セル */
 .cell, .score {
-  font-family: 'UoqMunThenKhung', monospace;
-  font-size: 5rem;
+  font-family: var(--font-score);
+  font-size: var(--font-size-score);
   text-align: center;
   padding: 4px 6px;
   min-width: 60px;
@@ -293,8 +293,8 @@ th {
 
 .score.r-col {
   border-left: 1px solid #333;
-  font-family: 'UoqMunThenKhung', monospace;
-  font-size: 5rem;
+  font-family: var(--font-score);
+  font-size: var(--font-size-score);
 }
 
 tbody tr {
@@ -364,9 +364,9 @@ tbody tr {
   overflow-x: auto;
 }
 
-.match-block.win  { border-left-color: #4a8; }
-.match-block.lose { border-left-color: #a44; }
-.match-block.draw { border-left-color: #777; }
+.match-block.win  { border-left-color: var(--color-win-border); }
+.match-block.lose { border-left-color: var(--color-lose-border); }
+.match-block.draw { border-left-color: var(--color-draw-border); }
 
 .match-header {
   display: flex;
@@ -380,14 +380,14 @@ tbody tr {
   font-size: 0.75rem;
   color: #666;
   min-width: 52px;
-  font-family: 'Inconsolata', sans-serif;
+  font-family: var(--font-result);
 }
 
 .match-score {
   font-size: 0.9rem;
   color: #ccc;
   font-weight: 700;
-  font-family: 'Inconsolata', sans-serif;
+  font-family: var(--font-result);
 }
 
 .match-result {
@@ -395,18 +395,18 @@ tbody tr {
   font-weight: 700;
   padding: 1px 7px;
   border-radius: 3px;
-  font-family: 'Inconsolata', sans-serif;
+  font-family: var(--font-result);
 }
 
-.match-result.win  { background: #1a3d2a; color: #4a8; }
-.match-result.lose { background: #3d1a1a; color: #a44; }
-.match-result.draw { background: #2a2a2a; color: #999; }
+.match-result.win  { background: var(--color-win-bg);   color: var(--color-win-text); }
+.match-result.lose { background: var(--color-lose-bg);  color: var(--color-lose-text); }
+.match-result.draw { background: var(--color-draw-bg);  color: var(--color-draw-text); }
 
 /* イニング詳細テーブル */
 .inning-table {
   border-collapse: collapse;
   font-size: 0.8rem;
-  font-family: 'Inconsolata', 'Courier New', monospace;
+  font-family: var(--font-inning);
   min-width: 100%;
 }
 
@@ -438,16 +438,16 @@ tbody tr {
 .mi-cell { color: #ddd; }
 
 .wx {
-  font-size: 1.2em;
+  font-size: var(--wx-font-size);
   position: relative;
-  top: 0.15em;
+  top: var(--wx-top);
   line-height: 0;
   margin-left: 1px;
 }
 
 #scoreboardTable .wx {
-  font-size: 0.75em;
-  top: 0.2em;
+  font-size: var(--wx-sb-font-size);
+  top: var(--wx-sb-top);
 }
 
 #scoreboardTable td {
