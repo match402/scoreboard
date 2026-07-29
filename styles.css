@@ -1,0 +1,461 @@
+/* ===== BASE ===== */
+body {
+  font-family: 'Orbitron', 'Courier New', monospace;
+  background-color: #191818;
+  color: #fff;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.screen {
+  width: 100%;
+  max-width: 980px;
+  display: none;
+}
+
+#scoreboardScreen {
+  max-width: 100%;
+}
+
+/* ===== PANELS (setup / match / results) ===== */
+.panel {
+  background: #161616;
+  padding: 28px 32px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+  margin-top: 20px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  font-weight: 900;
+  text-align: center;
+  text-shadow: 3px 3px 8px rgba(255, 255, 255, 0.6);
+  margin: 0 0 20px;
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #999;
+  margin: 0 0 12px;
+  letter-spacing: 0.05em;
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ddd;
+  margin: 0 0 12px;
+}
+
+label {
+  font-size: 0.82rem;
+  color: #888;
+  min-width: 56px;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  background: #2a2a2a;
+  border: 1px solid #444;
+  color: #fff;
+  padding: 5px 9px;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+button {
+  padding: 7px 18px;
+  font-size: 0.88rem;
+  background: #555;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  margin: 4px 3px;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+button:hover { background: #777; }
+
+.sub-btn { background: #333; }
+.sub-btn:hover { background: #555; }
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 7px 0;
+  flex-wrap: wrap;
+}
+
+/* ===== TEAM INPUT ROWS ===== */
+.team-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 5px 0;
+  flex-wrap: wrap;
+}
+
+.row-num {
+  min-width: 22px;
+  color: #666;
+  font-size: 0.8rem;
+}
+
+.t-name { width: 140px; }
+.t-pitcher, .t-attack { width: 70px; }
+
+.hint { color: #555; font-size: 0.78rem; display: block; margin-bottom: 5px; }
+
+.radio-label {
+  font-size: 0.85rem;
+  color: #bbb;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+#stepBtn {
+  font-size: 1rem;
+  padding: 10px 32px;
+  background: #446;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+}
+#stepBtn:hover { background: #668; }
+
+textarea#bulkInput {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: #1a1a1a;
+  border: 1px solid #3a3a3a;
+  color: #ccc;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  font-family: 'Courier New', monospace;
+  border-radius: 4px;
+  resize: vertical;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+.section-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #888;
+  letter-spacing: 0.05em;
+  margin: 0 0 4px;
+}
+
+/* ===== RENAME SCREEN ===== */
+.rename-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+}
+
+.rename-orig {
+  font-size: 0.88rem;
+  color: #aaa;
+  min-width: 160px;
+}
+
+.rename-arrow {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.rename-input {
+  width: 120px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 14px;
+  font-size: 0.78rem;
+  color: #555;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #2e2e2e;
+}
+
+/* ===== HISTORY ===== */
+.history-block {
+  background: #1c1c1c;
+  border: 1px solid #2e2e2e;
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin: 5px 0;
+  font-size: 0.8rem;
+  color: #aaa;
+  line-height: 1.6;
+}
+
+.history-block strong { color: #ccc; }
+
+/* ===== SCOREBOARD ===== */
+.scoreboard {
+  background: #0d0d0d;
+  padding: 28px 20px 24px;
+  border-radius: 10px;
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.35);
+  margin-top: 20px;
+  text-align: center;
+}
+
+.sb-wrap {
+  overflow: hidden;
+}
+
+#scoreboardTable {
+  border-collapse: collapse;
+  transform-origin: top left;
+  table-layout: fixed;
+}
+
+/* チーム名列の幅を固定 */
+#scoreboardTable .name-col {
+  width: 160px;
+}
+
+/* 得点列・R列の幅はJS側のinitBoard()でth inline styleとして設定 */
+
+/* ヘッダ */
+th {
+  background: #000;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 4px;
+  text-align: center;
+  color: #ccc;
+  letter-spacing: 0.03em;
+}
+
+.name-col {
+  min-width: 110px;
+  text-align: left;
+}
+
+.r-col {
+  border-left: 1px solid #333;
+  color: #fff;
+}
+
+/* チーム名: 文字数に応じて4文字分の幅に均等配置 */
+.name-flex {
+  display: inline-flex;
+  width: 4em;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* チーム名セル */
+.team-name {
+  font-family: 'Yuji Mai', sans-serif;
+  font-size: 4.5rem;
+  text-align: left;
+  padding: 4px 15px;
+  white-space: nowrap;
+}
+
+/* 得点セル */
+.cell, .score {
+  font-family: 'UoqMunThenKhung', monospace;
+  font-size: 5rem;
+  text-align: center;
+  padding: 4px 6px;
+  min-width: 60px;
+}
+
+.score.r-col {
+  border-left: 1px solid #333;
+  font-family: 'UoqMunThenKhung', monospace;
+  font-size: 5rem;
+}
+
+tbody tr {
+  background: #000;
+}
+
+
+/* 結果メッセージ */
+#resultMsg {
+  font-size: 1.3rem;
+  font-weight: 900;
+  margin: 22px 0 6px;
+  text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.05em;
+}
+
+/* ===== MULTI-MATCH RESULTS ===== */
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.88rem;
+}
+
+.result-table th,
+.result-table td {
+  border: 1px solid #333;
+  padding: 5px 10px;
+  text-align: center;
+}
+
+.result-table th { background: #1e1e1e; color: #aaa; }
+.result-table tbody tr:nth-child(even) { background: #141414; }
+
+.sc {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+.summary {
+  margin-top: 14px;
+  border-top: 1px solid #2a2a2a;
+  padding-top: 12px;
+}
+
+.summary p {
+  margin: 5px 0;
+  font-size: 0.88rem;
+  color: #bbb;
+}
+
+/* ===== MATCH BLOCKS (multi-match detail) ===== */
+.match-list {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.match-block {
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-left: 3px solid #444;
+  border-radius: 5px;
+  padding: 8px 12px;
+  overflow-x: auto;
+}
+
+.match-block.win  { border-left-color: #4a8; }
+.match-block.lose { border-left-color: #a44; }
+.match-block.draw { border-left-color: #777; }
+
+.match-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.match-num {
+  font-size: 0.75rem;
+  color: #666;
+  min-width: 52px;
+  font-family: 'Inconsolata', sans-serif;
+}
+
+.match-score {
+  font-size: 0.9rem;
+  color: #ccc;
+  font-weight: 700;
+  font-family: 'Inconsolata', sans-serif;
+}
+
+.match-result {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-family: 'Inconsolata', sans-serif;
+}
+
+.match-result.win  { background: #1a3d2a; color: #4a8; }
+.match-result.lose { background: #3d1a1a; color: #a44; }
+.match-result.draw { background: #2a2a2a; color: #999; }
+
+/* イニング詳細テーブル */
+.inning-table {
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-family: 'Inconsolata', 'Courier New', monospace;
+  min-width: 100%;
+}
+
+.inning-table th,
+.inning-table td {
+  text-align: center;
+  padding: 3px 6px;
+  border: 1px solid #222;
+  min-width: 26px;
+}
+
+.inning-table thead th {
+  background: #000;
+  color: #666;
+  font-size: 0.72rem;
+}
+
+.inning-table tbody tr:first-child { background: #0c0c0c; }
+.inning-table tbody tr:last-child  { background: #0a0a0a; }
+
+.mi-name {
+  text-align: left;
+  white-space: nowrap;
+  color: #aaa;
+  padding-left: 8px;
+  min-width: 80px;
+}
+
+.mi-cell { color: #ddd; }
+
+.wx {
+  font-size: 1.2em;
+  position: relative;
+  top: 0.15em;
+  line-height: 0;
+  margin-left: 1px;
+}
+
+#scoreboardTable .wx {
+  font-size: 0.75em;
+  top: 0.2em;
+}
+
+#scoreboardTable td {
+  white-space: nowrap;
+}
+
+.mi-r {
+  font-weight: 700;
+  color: #fff;
+  border-left: 1px solid #444;
+}
